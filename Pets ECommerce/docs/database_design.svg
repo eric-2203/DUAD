@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">Pets ECommerce Entity-Relationship Diagram</title>
+  <desc id="desc">Six entities and their relationships: Users, Invoices, Invoice Details, Products, Cart, and Cart Details.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+    .page-title { font-size: 28px; font-weight: 700; }
+    .subtitle { font-size: 14px; fill: #526078; }
+    .card { fill: #ffffff; stroke: #334155; stroke-width: 1.5; rx: 10; }
+    .header { fill: #e8eef8; }
+    .entity { font-size: 16px; font-weight: 700; letter-spacing: .4px; }
+    .field { font-size: 14px; }
+    .note { font-size: 12px; fill: #526078; }
+    .relation { stroke: #455a78; stroke-width: 2; fill: none; }
+    .cardinality { font-size: 13px; font-weight: 700; fill: #334155; }
+    .relation-label { font-size: 12px; fill: #526078; }
+  </style>
+  <rect width="1280" height="760" fill="#f6f8fc"/>
+  <text x="40" y="38" class="page-title">Pets ECommerce — Entity-Relationship Diagram</text>
+  <text x="40" y="62" class="subtitle">Current SQLAlchemy schema · PK = primary key · FK = foreign key · UQ = unique</text>
+
+  <!-- Relationships behind the entity cards -->
+  <path class="relation" d="M340 180 H470"/>
+  <text x="345" y="169" class="cardinality">1</text><text x="442" y="169" class="cardinality">0..*</text>
+  <text x="367" y="202" class="relation-label">places</text>
+
+  <path class="relation" d="M190 270 V430"/>
+  <text x="201" y="290" class="cardinality">0..1</text><text x="201" y="421" class="cardinality">1</text>
+  <text x="205" y="352" class="relation-label">owns</text>
+
+  <path class="relation" d="M800 180 H900"/>
+  <text x="804" y="169" class="cardinality">1</text><text x="872" y="169" class="cardinality">0..*</text>
+  <text x="822" y="202" class="relation-label">contains</text>
+
+  <path class="relation" d="M1065 325 V430"/>
+  <text x="1074" y="345" class="cardinality">0..*</text><text x="1074" y="421" class="cardinality">1</text>
+  <text x="1080" y="385" class="relation-label">product</text>
+
+  <path class="relation" d="M340 500 H470"/>
+  <text x="345" y="489" class="cardinality">1</text><text x="442" y="489" class="cardinality">0..*</text>
+  <text x="365" y="522" class="relation-label">contains</text>
+
+  <path class="relation" d="M800 565 H900"/>
+  <text x="804" y="554" class="cardinality">0..*</text><text x="872" y="554" class="cardinality">1</text>
+  <text x="820" y="587" class="relation-label">references</text>
+
+  <!-- USERS -->
+  <g transform="translate(40 80)">
+    <rect class="card" width="300" height="190"/>
+    <path class="header" d="M10 0 H290 Q300 0 300 10 V38 H0 V10 Q0 0 10 0Z"/>
+    <text x="16" y="26" class="entity">USERS</text>
+    <text x="16" y="66" class="field">id <tspan font-weight="700">PK</tspan></text>
+    <text x="16" y="92" class="field">username <tspan font-weight="700">UQ</tspan></text>
+    <text x="16" y="118" class="field">password (hashed)</text>
+    <text x="16" y="144" class="field">role</text>
+  </g>
+
+  <!-- INVOICES -->
+  <g transform="translate(470 80)">
+    <rect class="card" width="330" height="245"/>
+    <path class="header" d="M10 0 H320 Q330 0 330 10 V38 H0 V10 Q0 0 10 0Z"/>
+    <text x="16" y="26" class="entity">INVOICES</text>
+    <text x="16" y="66" class="field">id <tspan font-weight="700">PK</tspan></text>
+    <text x="16" y="92" class="field">user_id <tspan font-weight="700">FK</tspan></text>
+    <text x="16" y="118" class="field">date_created</text>
+    <text x="16" y="144" class="field">total</text>
+    <text x="16" y="170" class="field">billing_address</text>
+    <text x="16" y="196" class="field">payment_method, payment_status</text>
+    <text x="16" y="222" class="field">invoice_status</text>
+  </g>
+
+  <!-- INVOICE_DETAILS -->
+  <g transform="translate(900 80)">
+    <rect class="card" width="330" height="245"/>
+    <path class="header" d="M10 0 H320 Q330 0 330 10 V38 H0 V10 Q0 0 10 0Z"/>
+    <text x="16" y="26" class="entity">INVOICE_DETAILS</text>
+    <text x="16" y="66" class="field">id <tspan font-weight="700">PK</tspan></text>
+    <text x="16" y="92" class="field">invoice_id <tspan font-weight="700">FK</tspan></text>
+    <text x="16" y="118" class="field">product_id <tspan font-weight="700">FK</tspan></text>
+    <text x="16" y="144" class="field">product_name (purchase snapshot)</text>
+    <text x="16" y="170" class="field">sold_quantity</text>
+    <text x="16" y="196" class="field">unit_price (purchase snapshot)</text>
+  </g>
+
+  <!-- CART -->
+  <g transform="translate(40 430)">
+    <rect class="card" width="300" height="140"/>
+    <path class="header" d="M10 0 H290 Q300 0 300 10 V38 H0 V10 Q0 0 10 0Z"/>
+    <text x="16" y="26" class="entity">CART</text>
+    <text x="16" y="70" class="field">id <tspan font-weight="700">PK</tspan></text>
+    <text x="16" y="98" class="field">user_id <tspan font-weight="700">FK, UQ</tspan></text>
+    <text x="16" y="124" class="note">One cart at most per user</text>
+  </g>
+
+  <!-- CART_DETAILS -->
+  <g transform="translate(470 430)">
+    <rect class="card" width="330" height="195"/>
+    <path class="header" d="M10 0 H320 Q330 0 330 10 V38 H0 V10 Q0 0 10 0Z"/>
+    <text x="16" y="26" class="entity">CART_DETAILS</text>
+    <text x="16" y="66" class="field">id <tspan font-weight="700">PK</tspan></text>
+    <text x="16" y="92" class="field">cart_id <tspan font-weight="700">FK</tspan></text>
+    <text x="16" y="118" class="field">product_id <tspan font-weight="700">FK</tspan></text>
+    <text x="16" y="144" class="field">quantity</text>
+    <text x="16" y="174" class="note">UQ: (cart_id, product_id)</text>
+  </g>
+
+  <!-- PRODUCTS -->
+  <g transform="translate(900 430)">
+    <rect class="card" width="330" height="240"/>
+    <path class="header" d="M10 0 H320 Q330 0 330 10 V38 H0 V10 Q0 0 10 0Z"/>
+    <text x="16" y="26" class="entity">PRODUCTS</text>
+    <text x="16" y="66" class="field">id <tspan font-weight="700">PK</tspan></text>
+    <text x="16" y="92" class="field">name <tspan font-weight="700">UQ</tspan></text>
+    <text x="16" y="118" class="field">price</text>
+    <text x="16" y="144" class="field">date_received</text>
+    <text x="16" y="170" class="field">stock_quantity</text>
+    <text x="16" y="196" class="field">status</text>
+  </g>
+</svg>
