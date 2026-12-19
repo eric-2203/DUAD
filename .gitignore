@@ -1,4 +1,8 @@
 Ejercicio guiado de Authentication/keys/private_key.pem
-Ejercicio guiado de Authentication/__pycache__/
 Cache Exercise/keys/private_key.pem
-Cache Exercise/__pycache__/
+/Pets ECommerce/keys/private_key.pem
+/Pets ECommerce/.pytest_cache/
+/Pets ECommerce/test-results/
+/Pets ECommerce/.venv/
+/Pets ECommerce/.env
+__pycache__/
